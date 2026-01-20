@@ -77,8 +77,20 @@ Three distinct Supabase clients for different contexts:
 ### Adding Protected Routes
 
 1. Create route under `app/(dashboard)/` to inherit protected layout
-2. Layout automatically checks authentication server-side
-3. Middleware provides additional protection at the edge
+2. Add `export const dynamic = 'force-dynamic';` to prevent static generation issues
+3. Layout automatically checks authentication server-side
+4. Middleware provides additional protection at the edge
+
+Example:
+```typescript
+// app/(dashboard)/new-page/page.tsx
+export const dynamic = 'force-dynamic';
+
+export default async function NewPage() {
+  const supabase = await createClient();
+  // Your page code
+}
+```
 
 ### Adding Supabase Database Queries
 
@@ -114,6 +126,12 @@ Required variables (see `.env.local.example`):
 - `NEXT_PUBLIC_SUPABASE_URL`: Supabase project URL
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Supabase anonymous key
 
+Setup:
+```bash
+cp .env.local.example .env.local
+# Then update with actual Supabase credentials from project settings
+```
+
 ## Testing
 
 - Vitest configured for component testing
@@ -135,3 +153,9 @@ Required variables (see `.env.local.example`):
 - Middleware runs on every request matching the configured matcher
 - shadcn/ui components use Tailwind CSS v4
 - TypeScript is strict mode enabled
+- All pages using Supabase should export `dynamic = 'force-dynamic'` to avoid build-time errors
+- `.env.local` is gitignored; use `.env.local.example` as template
+
+## Known Issues
+
+- Next.js 16 shows deprecation warning for "middleware" file convention (recommends "proxy" instead). Current implementation works correctly; can be updated when Next.js documentation stabilizes.
