@@ -16,7 +16,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 
-export function SignInForm() {
+export const SignInForm = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -96,4 +96,4 @@ export function SignInForm() {
       </form>
     </Card>
   );
-}
+};

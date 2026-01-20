@@ -3,11 +3,7 @@ import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { DashboardHeader } from '@/components/layout/dashboard-header';
 
-export default async function DashboardLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+const DashboardLayout = async ({ children }: { children: ReactNode }) => {
   const supabase = await createClient();
 
   const {
@@ -24,4 +20,6 @@ export default async function DashboardLayout({
       <main className="container mx-auto px-4 py-8">{children}</main>
     </div>
   );
-}
+};
+
+export default DashboardLayout;

@@ -2,6 +2,8 @@ import { SignUpForm } from '@/components/auth/sign-up-form';
 
 export const dynamic = 'force-dynamic';
 
-export default function SignUpPage() {
+const SignUpPage = () => {
   return <SignUpForm />;
-}
+};
+
+export default SignUpPage;

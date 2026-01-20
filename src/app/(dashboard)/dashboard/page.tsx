@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export const dynamic = 'force-dynamic';
 
-export default async function DashboardPage() {
+const DashboardPage = async () => {
   const supabase = await createClient();
 
   const {
@@ -64,4 +64,6 @@ export default async function DashboardPage() {
       </Card>
     </div>
   );
-}
+};
+
+export default DashboardPage;

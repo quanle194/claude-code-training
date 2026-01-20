@@ -86,10 +86,12 @@ Example:
 // app/(dashboard)/new-page/page.tsx
 export const dynamic = 'force-dynamic';
 
-export default async function NewPage() {
+const NewPage = async () => {
   const supabase = await createClient();
   // Your page code
-}
+};
+
+export default NewPage;
 ```
 
 ### Adding Supabase Database Queries
@@ -145,6 +147,33 @@ cp .env.local.example .env.local
 - Flat config format (`eslint.config.mjs`)
 - Single quotes, semicolons, 2-space indentation
 - Tailwind for styling (avoid custom CSS when possible)
+- **Always use arrow functions** for all function declarations
+
+### Arrow Function Convention
+
+All functions in this project should use arrow function syntax:
+
+```typescript
+// ✅ Correct - Arrow function
+export const createClient = (): SupabaseClient => {
+  return createBrowserClient(/* ... */);
+};
+
+// ❌ Incorrect - Function declaration
+export function createClient(): SupabaseClient {
+  return createBrowserClient(/* ... */);
+}
+
+// ✅ Correct - Arrow function for React components
+export const Button = ({ className, ...props }: ButtonProps) => {
+  return <button className={className} {...props} />;
+};
+
+// ❌ Incorrect - Function declaration for React components
+export function Button({ className, ...props }: ButtonProps) {
+  return <button className={className} {...props} />;
+}
+```
 
 ## Important Notes
 

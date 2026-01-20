@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 
-export function DashboardHeader() {
+export const DashboardHeader = () => {
   const router = useRouter();
   const supabase = createClient();
 
@@ -29,4 +29,4 @@ export function DashboardHeader() {
       </div>
     </header>
   );
-}
+};
